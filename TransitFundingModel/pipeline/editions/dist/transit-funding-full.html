@@ -796,9 +796,8 @@
             <p class="source">Source: operator cost per hour compiled for the Tahoe Transit Study<sup class="cn"><a data-src="1" title="Transit Study Funding Memo Inputs">1</a></sup>.</p>
           </div>
           <div class="card in-sec" id="in-juris">
-            <div class="card-head"><div><h2>Jurisdiction miles by service</h2><p class="note">Annual service miles each service runs in each jurisdiction. The split sets the California and Nevada portions used by state-restricted sources, caps jurisdiction-restricted sources, and drives the jurisdiction results. Until miles by jurisdiction are available, each service's total service miles are split evenly as a placeholder. Services with no service miles in the data show no placeholder miles. Enter miles for each jurisdiction to set their split.</p></div></div>
+            <div class="card-head"><div><h2>Jurisdiction miles by service</h2><p class="note">Annual service miles each service runs in each jurisdiction. The split sets the California and Nevada portions used by state-restricted sources, caps jurisdiction-restricted sources, and drives the jurisdiction results. Fixed routes are split by route length in each jurisdiction, and Lake Link zones by zone area. Services not yet measured split their service miles evenly as a placeholder. Enter miles for each jurisdiction to set their split.</p></div></div>
             <div id="gridJuris" class="grid"></div>
-            <p class="source">Placeholders split each service equally among the jurisdictions it serves<sup class="cn"><a data-src="1" title="Transit Study Funding Memo Inputs">1</a></sup>. Lake Link zones: Zone 1 is 75 percent City of South Lake Tahoe and 25 percent Douglas County, Zone 2 is Douglas County, and Zone 3 is City of South Lake Tahoe.</p>
           </div>
           <div class="card in-sec" id="in-plan">
             <div class="card-head"><div><h2>Service plan elements</h2><p class="note">Add a new service, or include changes from the Tahoe Transit Study service plan with their annual marginal cost. Check "Include" to add one to the scenario. It then appears as a service users can fund on Funding allocations by service.</p></div>
@@ -1387,9 +1386,10 @@ window.TRANSIT_MODEL_DATA = {
    "activeYears": null,
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "CC": 0.5,
-    "DOU": 0.5
+    "CC": 14863,
+    "DOU": 46518
    },
    "refCost": 537223,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean K10",
@@ -1419,8 +1419,10 @@ window.TRANSIT_MODEL_DATA = {
    "activeYears": null,
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "DOU": 1
+    "CSLT": 1225,
+    "DOU": 120429
    },
    "refCost": 1052674,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean L10",
@@ -1450,8 +1452,9 @@ window.TRANSIT_MODEL_DATA = {
    "activeYears": null,
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "WAS": 1
+    "WAS": 22330
    },
    "refCost": 284725,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean M10",
@@ -1487,8 +1490,10 @@ window.TRANSIT_MODEL_DATA = {
    ],
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "ELD": 1
+    "CSLT": 670,
+    "ELD": 9180
    },
    "refCost": 644796,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean R10",
@@ -1518,10 +1523,10 @@ window.TRANSIT_MODEL_DATA = {
    "activeYears": null,
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "CSLT": 0.3333333333333333,
-    "ELD": 0.3333333333333333,
-    "DOU": 0.3333333333333333
+    "CSLT": 121630,
+    "DOU": 12932
    },
    "refCost": 2248438,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean N10",
@@ -1551,10 +1556,10 @@ window.TRANSIT_MODEL_DATA = {
    "activeYears": null,
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "CSLT": 0.3333333333333333,
-    "ELD": 0.3333333333333333,
-    "DOU": 0.3333333333333333
+    "CSLT": 1488,
+    "DOU": 212
    },
    "refCost": 39867,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean P10",
@@ -1584,9 +1589,9 @@ window.TRANSIT_MODEL_DATA = {
    "activeYears": null,
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "CSLT": 0.5,
-    "ELD": 0.5
+    "CSLT": 111689
    },
    "refCost": 2223038,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean O10",
@@ -1649,13 +1654,15 @@ window.TRANSIT_MODEL_DATA = {
    "activeYears": null,
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "CSLT": 0.75,
-    "DOU": 0.25
+    "CSLT": 110957,
+    "DOU": 5341,
+    "ELD": 5810
    },
    "refCost": 1076346,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean S10",
-   "note": "Mostly City of South Lake Tahoe, partly Douglas County, per TRPA (Nov. 20, 2026). The 75 percent and 25 percent split is a placeholder until miles by jurisdiction are entered. Zone hours and miles are the funding model's example one-third split of Lake Link's 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).",
+   "note": "Jurisdiction miles split by zone area (TRPA, Dec. 1, 2026). Zone hours and miles are the funding model's example one-third split of Lake Link's 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).",
    "cite": "Funding Model V1G.xlsx › Operating Stats row 16",
    "condCite": "Per TRPA (Nov. 20, 2026)"
   },
@@ -1681,12 +1688,15 @@ window.TRANSIT_MODEL_DATA = {
    "activeYears": null,
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "DOU": 1.0
+    "CSLT": 4500,
+    "DOU": 117454,
+    "ELD": 154
    },
    "refCost": 1076346,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean T10",
-   "note": "Douglas County, per TRPA (Nov. 20, 2026). Zone hours and miles are the funding model's example one-third split of Lake Link's 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).",
+   "note": "Jurisdiction miles split by zone area (TRPA, Dec. 1, 2026). Zone hours and miles are the funding model's example one-third split of Lake Link's 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).",
    "cite": "Funding Model V1G.xlsx › Operating Stats row 17",
    "condCite": "Per TRPA (Nov. 20, 2026)"
   },
@@ -1712,12 +1722,14 @@ window.TRANSIT_MODEL_DATA = {
    "activeYears": null,
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "CSLT": 1.0
+    "CSLT": 99460,
+    "ELD": 22647
    },
    "refCost": 1076346,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean U10",
-   "note": "City of South Lake Tahoe, per TRPA (Nov. 20, 2026). Zone hours and miles are the funding model's example one-third split of Lake Link's 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).",
+   "note": "Jurisdiction miles split by zone area (TRPA, Dec. 1, 2026). Zone hours and miles are the funding model's example one-third split of Lake Link's 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).",
    "cite": "Funding Model V1G.xlsx › Operating Stats row 18",
    "condCite": "Per TRPA (Nov. 20, 2026)"
   },
@@ -1836,9 +1848,10 @@ window.TRANSIT_MODEL_DATA = {
    "activeYears": null,
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "PLA": 0.5,
-    "NEV": 0.5
+    "PLA": 152450,
+    "TRK": 15499
    },
    "refCost": 1548289,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean W10",
@@ -1868,9 +1881,11 @@ window.TRANSIT_MODEL_DATA = {
    "activeYears": null,
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "PLA": 0.5,
-    "NEV": 0.5
+    "PLA": 148162,
+    "TRK": 28325,
+    "WAS": 513
    },
    "refCost": 1564732,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean X10",
@@ -1900,8 +1915,10 @@ window.TRANSIT_MODEL_DATA = {
    "activeYears": null,
    "include": true,
    "plan": false,
+   "jurisMiles": true,
    "juris": {
-    "PLA": 1
+    "PLA": 57624,
+    "WAS": 158
    },
    "refCost": 554703,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean Y10",
@@ -6193,8 +6210,8 @@ window.TRANSIT_MODEL_DATA = {
   }
  ],
  "build": {
-  "id": "20261125a",
-  "builtAt": "2026-11-25T00:43:45",
+  "id": "20261201a",
+  "builtAt": "2026-12-01T16:41:13",
   "workbooks": {
    "v1g": {
     "file": "Funding Model V1G.xlsx",

@@ -673,7 +673,7 @@ class Build:
                 if j not in jur:
                     self.warnings.append(f"Service {s['id']}: jurisdiction '{j}' is not in model.yaml.")
             t = sum((s.get("juris") or {}).values())
-            if s.get("include") and not s.get("plan") and abs(t - 1) > 0.005:
+            if s.get("include") and not s.get("plan") and not s.get("jurisMiles") and abs(t - 1) > 0.005:
                 self.warnings.append(f"Service {s['id']}: jurisdiction shares total {t:.3f}, not 1.")
         for l in lines:
             if l["recipient"] not in ags:
