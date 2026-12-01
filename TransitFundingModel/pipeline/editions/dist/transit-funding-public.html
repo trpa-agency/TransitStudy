@@ -5581,7 +5581,7 @@ window.TRANSIT_MODEL_DATA = {
  ],
  "build": {
   "id": "20261201a",
-  "builtAt": "2026-12-01T16:41:13",
+  "builtAt": "2026-12-01T19:20:30",
   "workbooks": {
    "v1g": {
     "file": "Funding Model V1G.xlsx",
@@ -7502,7 +7502,7 @@ function openSubmit() {
   const ch = netChanges();
   $('dlgSubmitCount').innerHTML = ch.length ? `<strong>${ch.length} change${ch.length === 1 ? '' : 's'}</strong> from the source data:` : '<strong>No data changes.</strong> You can still send comments or feedback below.';
   $('dlgSubmitList').innerHTML = ch.map(c => `<li>${esc(changeLine(c))}</li>`).join(''); $('dlgSubmitList').hidden = !ch.length;
-  $('dlgSubmitHint').innerHTML = ch.length ? 'Check that the changes above are right. Select <em>Submit to TRPA</em> to send them with any comments.' : 'Select <em>Submit to TRPA</em> to send your comments.';
+  $('dlgSubmitHint').innerHTML = ''; $('dlgSubmitHint').hidden = true;
   if (!$('subAgency').options.length) $('subAgency').innerHTML = '<option value="">Choose one</option>'
     + [...AGENCIES.filter(a => a.id !== 'REGION').map(a => [a.id, a.name]), ...JURIS.map(j => [j.id, j.name]), ['TRPA', 'TRPA'], ['OTHER', 'Other']].map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
   $('dlgSubmitErr').textContent = '';

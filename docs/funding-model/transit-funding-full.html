@@ -1062,7 +1062,7 @@
 
 <calcite-dialog id="dlgSubmit" heading="Submit data updates" modal width-scale="m" scale="s">
   <div class="suggest-body" id="dlgSubmitForm">
-    <p>Send TRPA your data changes, your feedback on the model, or both. Data changes are for real numbers that have changed, such as an adopted budget, a new contract, or updated service miles. Submitted changes are typically incorporated within a few days. Until then, your edits stay in this browser only.</p>
+    <p>Submit data changes and/or your feedback on the model. Submitted changes are typically incorporated within a few days. Until then, your edits stay in your browser only.</p>
     <p id="dlgSubmitCount"></p>
     <ul class="submit-list" id="dlgSubmitList"></ul>
     <div class="submit-form">
@@ -6211,7 +6211,7 @@ window.TRANSIT_MODEL_DATA = {
  ],
  "build": {
   "id": "20261201a",
-  "builtAt": "2026-12-01T16:41:13",
+  "builtAt": "2026-12-01T19:20:30",
   "workbooks": {
    "v1g": {
     "file": "Funding Model V1G.xlsx",
@@ -8130,7 +8130,7 @@ function openSubmit() {
   const ch = netChanges();
   $('dlgSubmitCount').innerHTML = ch.length ? `<strong>${ch.length} change${ch.length === 1 ? '' : 's'}</strong> from the source data:` : '<strong>No data changes.</strong> You can still send comments or feedback below.';
   $('dlgSubmitList').innerHTML = ch.map(c => `<li>${esc(changeLine(c))}</li>`).join(''); $('dlgSubmitList').hidden = !ch.length;
-  $('dlgSubmitHint').innerHTML = ch.length ? 'Check that the changes above are right. Select <em>Submit to TRPA</em> to send them with any comments.' : 'Select <em>Submit to TRPA</em> to send your comments.';
+  $('dlgSubmitHint').innerHTML = ''; $('dlgSubmitHint').hidden = true;
   if (!$('subAgency').options.length) $('subAgency').innerHTML = '<option value="">Choose one</option>'
     + [...AGENCIES.filter(a => a.id !== 'REGION').map(a => [a.id, a.name]), ...JURIS.map(j => [j.id, j.name]), ['TRPA', 'TRPA'], ['OTHER', 'Other']].map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
   $('dlgSubmitErr').textContent = '';
