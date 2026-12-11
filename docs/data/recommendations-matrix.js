@@ -8,8 +8,8 @@ window.REC_MATRIX = {
 
   groups: ["Transit operators", "Regional and planning", "Local jurisdictions", "State and federal", "Private, nonprofit, and other", "General groups"],
 
-  // Column order in the matrix, matching the spreadsheet. Agencies with no recommendations are hidden.
-  order: ["TTD", "PC", "SSTMA", "TNT", "TRPA", "EDT", "RTCW", "CSLT", "EDC", "DC", "WC", "STTJPA", "CAMPO", "TRK", "CC", "NC",
+  // Column order in the matrix: the spreadsheet order, with El Dorado Transit and Washoe RTC moved after STTJPA (Dec. 11, 2026). Agencies with no recommendations are hidden.
+  order: ["TTD", "PC", "SSTMA", "TNT", "TRPA", "CSLT", "EDC", "DC", "WC", "STTJPA", "EDT", "RTCW", "CAMPO", "TRK", "CC", "NC",
           "NDOT", "CT", "NVSP", "CASP", "USFS", "HEAV", "LTCC", "IVCBVB", "NTCA", "LTVA", "TBEC", "RES", "EMP"],
 
   AG: {

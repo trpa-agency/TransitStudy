@@ -281,6 +281,18 @@
   .tda-grid .tda-sub { border-top: 1px solid var(--gray-border); padding-top: 0.35rem; }
   .tda-grid .tda-tot { border-top: 2px solid var(--gray-border-strong); padding-top: 0.35rem; font-weight: 700; }
   .tda-grid .tda-na { color: var(--gray-text); font-weight: 400; }
+  .scen-label { font-weight: 600; }
+  .scen-save { display: flex; gap: 0.6rem; align-items: flex-end; flex-wrap: wrap; }
+  .scen-save .fld { flex: 1 1 240px; }
+  .scen-h { margin: 0.9rem 0 0.3rem; font-size: 0.9rem; }
+  .scen-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .scen-table th { text-align: left; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gray-text); padding: 0.25rem 0.4rem; border-bottom: 1px solid var(--gray-border-strong); }
+  .scen-table td { padding: 0.35rem 0.4rem; border-bottom: 1px solid var(--gray-border); vertical-align: middle; }
+  .scen-table tr.cur td { background: var(--ct-blue-light); }
+  .scen-table td.act { text-align: right; white-space: nowrap; }
+  .scen-table td.act button { font: inherit; font-size: 0.82rem; margin-left: 0.3rem; padding: 0.2rem 0.55rem; border: 1px solid var(--gray-border-strong); border-radius: var(--brand-radius-control); background: #fff; color: var(--ct-blue-text); cursor: pointer; }
+  .scen-table td.act button.danger { color: var(--ct-red-text); }
+  .scen-table td.act button.confirm { background: var(--ct-red-text); color: #fff; border-color: var(--ct-red-text); }
   .tda-fixed { font-weight: 600; color: var(--brand-text); padding: 0.25rem 0.1rem; font-variant-numeric: tabular-nums; }
   .fta-out { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.5rem; margin-top: 0.7rem; }
   .fta-out div { background: var(--gray-bg); border-radius: 6px; padding: 0.4rem 0.55rem; font-size: 0.8rem; color: var(--gray-text); }
@@ -439,9 +451,11 @@
   <span class="scenario-meta">
     <span id="editCount">No edits from source data</span>
     <span id="saveState"></span>
+    <span id="scenLabel" class="scen-label"></span>
     <button type="button" class="issue-pill" id="issuePill" title="Open the rule checks"><span class="dot" style="background:var(--ct-red-text)"></span><span id="issuePillText">Checking rules</span></button>
   </span>
   <span class="scenario-actions">
+    <calcite-button id="btnScen" appearance="outline" kind="brand" scale="s" icon-start="folder-open" title="Save this scenario by name, or open or delete a saved one">Scenarios</calcite-button>
     <calcite-button id="btnExport" appearance="outline" kind="brand" scale="s" icon-start="file-excel" title="Download this scenario as an Excel workbook: inputs, results by agency and service, five-year outlook, rule checks, and changes">Export to Excel</calcite-button>
     <calcite-button id="btnSubmit" appearance="outline" kind="brand" scale="s" icon-start="send" title="Send your data changes to TRPA, with any comments or feedback on the model">Submit Data Updates</calcite-button>
     <calcite-button id="btnReset" appearance="outline" kind="neutral" scale="s" icon-start="reset" title="Discard all edits and return to the source data">Reset</calcite-button>
@@ -879,9 +893,23 @@
 
 <!-- Confirm -->
 <calcite-dialog id="dlgConfirm" heading="Reset to source data?" modal width-scale="s" scale="s">
-  <p class="note" id="dlgConfirmText">This discards every edit in this scenario and reloads the values from the source files. Export the scenario first to keep it.</p>
+  <p class="note" id="dlgConfirmText">This discards every edit in the current scenario and reloads the values from the source files. Saved scenarios are kept. To keep these edits, save them as a scenario first.</p>
   <calcite-button slot="footer-end" id="dlgConfirmCancel" appearance="outline" kind="neutral" scale="s">Cancel</calcite-button>
   <calcite-button slot="footer-end" id="dlgConfirmOk" appearance="solid" kind="danger" scale="s">Reset</calcite-button>
+</calcite-dialog>
+
+<calcite-dialog id="dlgScen" heading="Scenarios" modal width-scale="m" scale="s">
+  <div class="suggest-body">
+    <p class="note">Save your edits as a named scenario to come back to later. Scenarios are saved in this browser only. Clearing browser data deletes them.</p>
+    <div class="scen-save">
+      <label class="fld">Scenario name<input type="text" id="scenName" maxlength="80" /></label>
+      <calcite-button id="scenSaveBtn" appearance="solid" kind="brand" scale="s" icon-start="save">Save</calcite-button>
+    </div>
+    <p class="fm-err" id="scenMsg" role="status"></p>
+    <h4 class="scen-h">Saved scenarios</h4>
+    <div id="scenList"></div>
+  </div>
+  <calcite-button slot="footer-end" id="scenClose" appearance="outline" kind="neutral" scale="s">Close</calcite-button>
 </calcite-dialog>
 
 <calcite-dialog id="dlgSubmit" heading="Submit data updates" modal width-scale="m" scale="s">
@@ -1035,7 +1063,7 @@ const ASSUME_DEFAULTS = () => ({ carry: false, fedExcess: 'exclude', opening: Ob
   merge: { adminSavings: 0, partnerKept: 1, compliance: 0 },   // used only by the TTD absorbs Lake Link preset
   peak30Start: 1, peak30Cost: null });   // peak30Cost: annual cost in FY 26-27 dollars when edited; null uses the plan total   // first fiscal year of 30-minute peak service (index into YEARS); not the current year by default, per TRPA (Nov. 13, 2026)
 function makeDefaults() {
-  return { version: MODEL_VERSION, dataBuild: BUILD.id, name: `Source data (build ${BUILD.id}, ${buildDate()})`, created: new Date().toISOString(),
+  return { version: MODEL_VERSION, dataBuild: BUILD.id, name: `Source data (${buildDate()})`, created: new Date().toISOString(),
     services: dcopy(DATA.services), operators: dcopy(DATA.operators), lines: dcopy(DATA.lines), fta: dcopy(DATA.fta), tda: dcopy(DATA.tda || {}), assume: ASSUME_DEFAULTS(), presets: {}, nameAuto: true, changes: [], edited: {} };
 }
 /* Fill fields added after a scenario was saved (assumptions, presets). */
@@ -1158,9 +1186,10 @@ function rebase(old) {
     // the baseline for "changed from source" is now the new build's value
     if (!same(now, val)) { fresh.edited[key] = now === undefined ? null : now; applied++; }
   }
-  fresh.name = old.name || fresh.name; fresh.created = old.created || fresh.created;
+  fresh.name = old.name && !/^Source data \(/.test(old.name) ? old.name : fresh.name;   // default names follow the new data date fresh.created = old.created || fresh.created;
   fresh.presets = Object.assign({}, old.presets || {}); fresh.nameAuto = old.nameAuto != null ? old.nameAuto : fresh.nameAuto;
   fresh.changes = Array.isArray(old.changes) ? old.changes : [];
+  if (old.scenario) fresh.scenario = old.scenario;
   return { S: fresh, from: old.dataBuild || 'an earlier version', applied, dropped, added };
 }
 function loadState() {
@@ -1177,6 +1206,67 @@ function save() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); saveOk = true; } catch (e) { saveOk = false; }
   const el = document.getElementById('saveState');
   if (el) el.textContent = saveOk ? 'Saved in this browser' : 'Not saved: browser storage unavailable. Export to keep these edits.';
+}
+
+/* Named scenarios: several saved scenarios in this browser (localStorage, SCEN_KEY). Each is stored compactly: the edits,
+   the change log, the settings, and only the services, sources, and operators that were edited or added. Opening one
+   rebuilds it on the current source data with rebase(), so scenarios saved before a data update still open. */
+const SCEN_KEY = STORE_KEY + ':scenarios';
+function scenAll() { try { const v = JSON.parse(localStorage.getItem(SCEN_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function scenWrite(list) { try { localStorage.setItem(SCEN_KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+function scenSnapshot() {
+  const keys = Object.keys(S.edited || {}), touched = ent => new Set(keys.filter(k => k.startsWith(ent + ':')).map(k => k.split(':')[1]));
+  const pick = (list, ent) => { const ids = touched(ent); return (S[list] || []).filter(x => x.user || ids.has(x.id)); };
+  return { version: MODEL_VERSION, dataBuild: BUILD.id, name: S.name, nameAuto: S.nameAuto, created: S.created, edited: dcopy(S.edited || {}),
+    changes: (S.changes || []).slice(0, 200), assume: dcopy(S.assume), presets: dcopy(S.presets || {}), fta: dcopy(S.fta), tda: dcopy(S.tda),
+    services: dcopy(pick('services', 'service')), lines: dcopy(pick('lines', 'line')), operators: dcopy(pick('operators', 'operator')) };
+}
+const scenSig = () => { const x = scenSnapshot(); return JSON.stringify([x.edited, x.services, x.lines, x.operators, x.fta, x.tda, x.assume]); };   // current values, so a second edit to the same field counts
+function scenDirty() { const cur = S.scenario && scenAll().find(x => x.id === S.scenario.id); return Object.keys(S.edited || {}).length > 0 && (!cur || cur.sig !== scenSig()); }
+function renderScenLabel() {
+  const el = document.getElementById('scenLabel'); if (!el) return;
+  const cur = S.scenario && scenAll().find(x => x.id === S.scenario.id);
+  el.textContent = cur ? `Scenario: ${cur.name}${scenDirty() ? ' (unsaved changes)' : ''}` : '';
+}
+function renderScenList() {
+  const list = scenAll().sort((a, b) => String(b.saved).localeCompare(String(a.saved)));
+  const when = iso => new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  $('scenList').innerHTML = list.length ? `<table class="scen-table"><thead><tr><th>Name</th><th>Saved</th><th>Edits</th><th></th></tr></thead><tbody>${list.map(x => `<tr class="${S.scenario && S.scenario.id === x.id ? 'cur' : ''}"><td>${esc(x.name)}</td><td>${esc(when(x.saved))}</td><td>${Object.keys((x.state || {}).edited || {}).length}</td><td class="act"><button type="button" data-open="${esc(x.id)}">Open</button><button type="button" class="danger" data-del="${esc(x.id)}">Delete</button></td></tr>`).join('')}</tbody></table>`
+    : '<p class="note">No saved scenarios yet.</p>';
+  $('scenList').querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+    if (scenDirty() && !b.classList.contains('confirm')) { b.classList.add('confirm'); b.textContent = 'Discard current edits and open'; $('scenMsg').textContent = 'Your current edits are not saved as a scenario. Save them first, or open anyway to discard them.'; return; }
+    scenOpen(b.dataset.open);
+  }));
+  $('scenList').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+    if (!b.classList.contains('confirm')) { b.classList.add('confirm'); b.textContent = 'Confirm delete'; return; }
+    const id = b.dataset.del, gone = scenAll().find(x => x.id === id); scenWrite(scenAll().filter(x => x.id !== id));
+    if (S.scenario && S.scenario.id === id) { S.scenario = null; save(); }
+    $('scenMsg').textContent = gone ? `Deleted "${gone.name}".` : ''; renderScenList(); renderScenLabel();
+  }));
+}
+function openScenDialog() {
+  const cur = S.scenario && scenAll().find(x => x.id === S.scenario.id);
+  $('scenName').value = cur ? cur.name : ''; $('scenMsg').textContent = ''; renderScenList(); $('dlgScen').open = true;
+}
+function scenSave() {
+  const name = $('scenName').value.trim().replace(/\s+/g, ' ');
+  if (!name) { $('scenMsg').textContent = 'Enter a name for this scenario.'; return; }
+  const list = scenAll(), same = list.find(x => x.name.toLowerCase() === name.toLowerCase());
+  const id = same ? same.id : 'scn-' + Date.now();
+  const entry = { id, name, saved: new Date().toISOString(), sig: scenSig(), state: scenSnapshot() };
+  const next = same ? list.map(x => x.id === id ? entry : x) : list.concat([entry]);
+  if (!scenWrite(next)) { $('scenMsg').textContent = 'Could not save: browser storage is full or unavailable. Delete an older scenario, or use Export to Excel to keep a record.'; return; }
+  S.scenario = { id, name }; save();
+  $('scenMsg').textContent = same ? `Replaced "${name}" with the current edits.` : `Saved "${name}".`;
+  renderScenList(); renderScenLabel();
+}
+function scenOpen(id) {
+  const x = scenAll().find(e => e.id === id); if (!x || !x.state) { $('scenMsg').textContent = 'That scenario could not be read.'; return; }
+  const rb = rebase(x.state);
+  S = rb.S; S.scenario = { id: x.id, name: x.name };
+  REBASE = x.state.dataBuild !== BUILD.id ? rb : null;
+  $('dlgScen').open = false; showRebaseNote(); resetGrids(); refresh(); renderScenLabel();
+  toast(`Opened "${x.name}".`);
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -1720,6 +1810,7 @@ const sevBadge = s => s === 'error' ? '<span class="badge danger">Flag</span>' :
    8. STATUS BAR
    ══════════════════════════════════════════════════════════════════════════ */
 function renderStatus() {
+  renderScenLabel();
   const n = Object.keys(S.edited).length;
   $('editCount').textContent = n ? `${n} value${n === 1 ? '' : 's'} changed from source data` : 'No edits from source data';
   const T = R.tot;
@@ -2161,7 +2252,7 @@ function openLineEditor(id) {
   buildLineEditor(l);
   $('dlgLine').open = true;
 }
-const CITE_LABELS = { build: 'Read at data build', amount: 'FY 26-27 amount', prior: 'FY 25-26 amount', match: 'Match and conditions', restrictions: 'Restrictions', alloc: 'Allocation shares', projection: 'Projection' };
+const CITE_LABELS = { build: 'Read from', amount: 'FY 26-27 amount', prior: 'FY 25-26 amount', match: 'Match and conditions', restrictions: 'Restrictions', alloc: 'Allocation shares', projection: 'Projection' };
 function buildLineEditor(l) {
   const ed = f => isEdited('line', l.id, f) ? ' edited' : '';
   const val = v => v == null ? '' : esc(v);
@@ -3049,7 +3140,7 @@ async function buildWorkbook() {
   const ws = wb.addWorksheet('Scenario', { properties: { tabColor: { argb: hexARGB(TOK('--ct-blue')) } } });
   ws.getColumn(1).width = 44; for (let i = 2; i <= 7; i++) ws.getColumn(i).width = 16;
   ws.getCell('A1').value = 'Regional Transit Funding Model: scenario export'; ws.getCell('A1').font = { bold: true, size: 15, color: { argb: hexARGB(INK) } };
-  const meta = [['Scenario', S.name || ''], ['Exported', new Date().toLocaleString('en-US')], ['Data build', `${BUILD.id} (${buildDate()})`],
+  const meta = [['Scenario', S.name || ''], ['Exported', new Date().toLocaleString('en-US')], ['Source data date', buildDate()],
     ['Values changed from source data', Object.keys(S.edited).length], ['Carry surpluses into the next year', as.carry ? 'Yes' : 'No'],
     ['Federal funds for other eligible uses (capital or administration)', as.fedExcess === 'count' ? 'Counted in the operating balance' : 'Left out of the operating balance']]
     .concat(AGENCIES.filter(a => a.id !== 'REGION').map(a => [`Opening balance, ${a.short}`, +(as.opening || {})[a.id] || 0]));
@@ -3124,8 +3215,9 @@ function wireSeg(id, cb) {
 }
 function showRebaseNote() {
   const el = $('rebaseNote');
-  if (!REBASE) { el.hidden = true; return; }
-  const parts = [`<strong>Source data updated.</strong> This scenario was built on data build ${esc(REBASE.from)} and now uses build ${esc(BUILD.id)}.`];
+  // Only worth saying when a scenario had something to carry over: a scenario with no edits just uses the new data
+  if (!REBASE || (!REBASE.applied && !REBASE.dropped.length && !REBASE.added.length)) { el.hidden = true; return; }
+  const parts = [`<strong>Source data updated${buildDate() ? ' on ' + esc(buildDate()) : ''}.</strong>`];
   parts.push(`${REBASE.applied} edit${REBASE.applied === 1 ? ' was' : 's were'} carried over${REBASE.added.length ? `, along with ${REBASE.added.length} added item${REBASE.added.length === 1 ? '' : 's'}` : ''}.`);
   if (REBASE.dropped.length) parts.push(`${REBASE.dropped.length} edit${REBASE.dropped.length === 1 ? '' : 's'} referred to items the new data no longer has and ${REBASE.dropped.length === 1 ? 'was' : 'were'} dropped.`);
   el.innerHTML = parts.join(' ');
@@ -3219,8 +3311,12 @@ function init() {
   $('dlgSubmitCopy').addEventListener('click', copySubmit);
   $('btnReset').addEventListener('click', () => { $('dlgConfirm').open = true; });
   $('dlgConfirmCancel').addEventListener('click', () => { $('dlgConfirm').open = false; });
-  $('dlgConfirmOk').addEventListener('click', () => { $('dlgConfirm').open = false; S = makeDefaults(); REBASE = null; showRebaseNote(); resetGrids(); refresh(); toast('Reset to the source data.'); });
+  $('dlgConfirmOk').addEventListener('click', () => { $('dlgConfirm').open = false; S = makeDefaults(); REBASE = null; showRebaseNote(); resetGrids(); refresh(); toast('Reset to the source data. Saved scenarios are kept.'); });
   $('btnPrint').addEventListener('click', () => window.print());
+  $('btnScen').addEventListener('click', openScenDialog);
+  $('scenSaveBtn').addEventListener('click', scenSave);
+  $('scenName').addEventListener('keydown', e => { if (e.key === 'Enter') scenSave(); });
+  $('scenClose').addEventListener('click', () => { $('dlgScen').open = false; });
   window.addEventListener('resize', () => resizeCharts(CURRENT_TAB));
   renderStatus(); save();
   renderTab('overview');

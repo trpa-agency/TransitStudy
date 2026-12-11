@@ -129,6 +129,10 @@ def make_public(s: str, cfg: dict, full_file: str) -> str:
              "  p = null; /* public edition: always the source data */", "load state")
     s = swap(s, "  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); saveOk = true; } catch (e) { saveOk = false; }",
              "  saveOk = true; /* public edition: nothing is saved */", "save state")
+    s = swap(s, "function scenWrite(list) { try { localStorage.setItem(SCEN_KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }",
+             "function scenWrite(list) { return false; /* public edition: no saved scenarios */ }", "saved scenarios")
+    s = swap(s, "function scenAll() { try { const v = JSON.parse(localStorage.getItem(SCEN_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }",
+             "function scenAll() { return []; /* public edition */ }", "saved scenarios list")
 
     for gone in ('id="panel-overview"', 'id="panel-inputs"', 'id="panel-assumptions"', 'class="tabbar"', 'id="btnExport"',
                  'id="btnReset"', 'id="dlgLine"', '<sup class="cn">', 'localStorage.setItem'):
