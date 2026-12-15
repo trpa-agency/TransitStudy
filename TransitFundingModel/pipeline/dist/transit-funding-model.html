@@ -6062,8 +6062,8 @@ window.TRANSIT_MODEL_DATA = {
   }
  ],
  "build": {
-  "id": "20261209a",
-  "builtAt": "2026-12-09T23:43:20",
+  "id": "20261215a",
+  "builtAt": "2026-12-15T21:10:28",
   "workbooks": {
    "v1g": {
     "file": "Funding Model V1G.xlsx",
@@ -8289,9 +8289,18 @@ async function buildWorkbook() {
     proj: projectionText(l), match: l.matchText, cap: l.fedShare == null ? null : +l.fedShare, cm: l.matchEligible !== false ? 'Yes' : 'No', rules: rulesText(l), commit: (COMMIT[l.commitment] || {}).label || l.commitment, ev: textPlain(l.commitNote), src: citeText(l.cites.amount) }));
   xSheet(wb, 'Funding sources', [{ h: 'ID', k: 'id', w: 16 }, { h: 'Funding source', k: 'name', w: 36 }, { h: 'Program', k: 'program', w: 28 }, { h: 'Level', k: 'level', w: 12 }, { h: 'Receiving agency', k: 'ag', w: 12 }, { h: 'Included', k: 'on', w: 9 }, { h: 'Status', k: 'status', w: 16 }, { h: 'FY 25-26 (fact sheet)', k: 'prior', f: 'usd' }]
     .concat(yrCols('v')).concat([{ h: 'Projection rule', k: 'proj', w: 22 }, { h: 'Match requirement', k: 'match', w: 26 }, { h: 'Federal share cap', k: 'cap', f: 'pct', w: 11 }, { h: 'Counts as match', k: 'cm', w: 10 }, { h: 'Rules the model checks', k: 'rules', w: 34 }, { h: 'Commitment', k: 'commit', w: 22 }, { h: 'Agreement or evidence', k: 'ev', w: 44 }, { h: 'Amount source', k: 'src', w: 40 }]), lrows);
-  // 6. Allocation shares (results year)
+  // 6. Allocation by service, in dollars, then the same split as shares (results year)
   const svcs = Object.values(R.svc).filter(s => s.cost > 0).map(s => s.s);
-  const arows = S.lines.filter(l => l.status !== 'capital' && lineAmount(S, l, YEAR) > 0).map(l => { const L = R.line[l.id] || { pct: {}, unallocated: 0, amount: 0 }; const o = { name: l.name, ag: agShort(l.recipient), amt: L.amount, method: (l.alloc || {}).mode === 'auto' ? 'Auto by ' + BASIS[(l.alloc || {}).basis || 'vsh'] : 'Set by hand or funding model', un: L.amount ? L.unallocated / L.amount : null }; svcs.forEach(s => { o['s:' + s.id] = L.pct[s.id] || null; }); return o; });
+  const aLines = S.lines.filter(l => l.status !== 'capital' && lineAmount(S, l, YEAR) > 0);
+  const method = l => (l.alloc || {}).mode === 'auto' ? 'Auto by ' + BASIS[(l.alloc || {}).basis || 'vsh'] : 'Set by hand or funding model';
+  const aBase = l => { const L = R.line[l.id] || { pct: {}, alloc: {}, unallocated: 0, amount: 0 }; return { L, o: { name: l.name, ag: agShort(l.recipient), amt: L.amount, method: method(l) } }; };
+  const drows = aLines.map(l => { const { L, o } = aBase(l); svcs.forEach(s => { o['s:' + s.id] = (L.alloc || {})[s.id] || null; }); o.un = L.unallocated || null; return o; });
+  const costRow = { name: 'Operating cost of each service', ag: '', amt: sum(svcs.map(s => R.svc[s.id].cost)), method: '' }; svcs.forEach(s => { costRow['s:' + s.id] = R.svc[s.id].cost; }); costRow.un = null;
+  const rsum = k => sum(drows.map(r => Math.round(r[k] || 0)));   // totals of the rounded dollars shown, so each column adds up
+  const totRow = { name: 'Total funding applied', ag: '', amt: rsum('amt'), method: '' }; svcs.forEach(s => { totRow['s:' + s.id] = rsum('s:' + s.id); }); totRow.un = rsum('un') || null;
+  xSheet(wb, 'Allocation by service', [{ h: 'Funding source', k: 'name', w: 36 }, { h: 'Agency', k: 'ag', w: 11 }, { h: YEARS[YEAR], k: 'amt', f: 'usd' }, { h: 'Split', k: 'method', w: 20 }]
+    .concat(svcs.map(s => ({ h: s.short, k: 's:' + s.id, f: 'usd', w: 12 }))).concat([{ h: 'Not applied', k: 'un', f: 'usd', w: 12 }]), [costRow].concat(drows, [totRow]), `Dollars of each source applied to each service, ${YEARS[YEAR]}. The first row is each service's operating cost.`);
+  const arows = aLines.map(l => { const { L, o } = aBase(l); svcs.forEach(s => { o['s:' + s.id] = L.pct[s.id] || null; }); o.un = L.amount ? L.unallocated / L.amount : null; return o; });
   xSheet(wb, 'Allocation shares', [{ h: 'Funding source', k: 'name', w: 36 }, { h: 'Agency', k: 'ag', w: 11 }, { h: YEARS[YEAR], k: 'amt', f: 'usd' }, { h: 'Split', k: 'method', w: 20 }]
     .concat(svcs.map(s => ({ h: s.short, k: 's:' + s.id, f: 'pct', w: 9 }))).concat([{ h: 'Not applied', k: 'un', f: 'pct', w: 11 }]), arows, `Share of each source applied to each service, ${YEARS[YEAR]}.`);
   // 7. Services (inputs)

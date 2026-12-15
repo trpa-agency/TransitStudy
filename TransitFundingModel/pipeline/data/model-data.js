@@ -5088,8 +5088,8 @@ window.TRANSIT_MODEL_DATA = {
   }
  ],
  "build": {
-  "id": "20261209a",
-  "builtAt": "2026-12-09T23:43:20",
+  "id": "20261215a",
+  "builtAt": "2026-12-15T21:10:28",
   "workbooks": {
    "v1g": {
     "file": "Funding Model V1G.xlsx",
