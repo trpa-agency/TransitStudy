@@ -44,7 +44,12 @@ window.SITE_CONFIG = {
   images: {
     hero:       { src: "./assets/img/hero-tart-bus-boarding.jpg", credit: "Photo: Generikal" },
     involved:   { src: "./assets/img/survey-ttd-bus-stop.jpg", credit: "Photo: Drone Promotions, courtesy of TTD" },
-    governance: { src: "./assets/img/governance-chart.jpg" }
+    governance: { src: "./assets/img/governance-chart.jpg" },
+    // Spanish version of the recommended service strategies map. Shown with the "Ver en español" button.
+    serviceMapEs: {
+      src: "./assets/img/recommended-service-map-es-2026-12-18.png",
+      alt: "Mapa de las nueve estrategias de servicio recomendadas en la cuenca del lago Tahoe. 1: Eliminar la Ruta 19x y restablecer el servicio 21x por la US 50. 2: Ampliar el servicio estacional de la Ruta 28 hasta Spooner Mobility Hub. 3: Mantener el servicio de verano desde South Lake Tahoe Y hasta Sugar Pine. 4: Eliminar durante el verano el desvío de la Ruta 50 hacia LTCC. 5: Ampliar la zona de microtránsito hasta Meyers e integrarla con la zona ampliada de paratránsito de TTD. 6: Restablecer el servicio TART Connect en Incline Village. 7: Aumentar el transporte compartido en camionetas (vanpools) entre Reno y Truckee/North Lake Tahoe. 8: Aumentar la frecuencia de todas las rutas fijas de TART a 30 minutos durante los meses de mayor demanda en verano e invierno. 9: Ampliar el horario de servicio de todas las rutas fijas de TART hasta las 8 p.m."
+    }
   },
 
   // Project Partners tab. logo is a path in this repo. href is optional.

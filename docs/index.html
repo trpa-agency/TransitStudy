@@ -203,6 +203,8 @@
     figure.chart.map{max-width:44rem;}
     figure.chart figcaption{margin-top:.6rem;font-size:.85rem;color:var(--gray-text);text-align:center;}
     figure.chart .full{display:none;font-weight:600;}
+    .map-lang-row{display:flex;justify-content:flex-end;margin-top:1rem;}
+    .map-lang{padding:.45rem 1rem;font-size:.9rem;}
 
     /* ---------- FAQ ---------- */
     .faq{max-width:52rem;margin:2rem auto 0;display:flex;flex-direction:column;gap:.6rem;}
@@ -498,9 +500,10 @@
             <p class="kicker">Service</p>
             <h2>Recommended service strategies</h2>
           </div>
-          <figure class="chart">
+          <div class="map-lang-row"><button type="button" class="btn outline map-lang" id="map-lang" lang="es" data-es="false" hidden>Ver en español</button></div>
+          <figure class="chart" id="service-map-fig">
             <a class="img" href="assets/img/recommended-service-map-2026-11-13.png" target="_blank" rel="noopener"><img src="assets/img/recommended-service-map-2026-11-13.png" width="2269" height="2377" loading="lazy" alt="Map of the nine recommended service strategies in the Lake Tahoe Basin. 1: Discontinue Route 19X and reimplement 21X service via US 50. 2: Expand seasonal service of Route 28 to the Spooner Mobility Hub. 3: Continue summer service from the South Lake Tahoe Y to Sugar Pine. 4: Discontinue the LTCC deviation on Route 50 during the summer. 5: Expand the microtransit zone to Meyers and comingle with TTD's extended paratransit zone. 6: Reimplement TART Connect service in Incline Village. 7: Increase vanpools between Reno and Truckee/North Lake Tahoe. 8: Increase frequency on all TART fixed routes to 30 minutes in peak summer and winter months. 9: Expand TART service span on all fixed routes to 8 p.m." /></a>
-            <figcaption>Recommended service strategies. Map: TRPA. <a class="full" href="assets/img/recommended-service-map-2026-11-13.png" target="_blank" rel="noopener">Open full size</a></figcaption>
+            <figcaption><span data-cap>Recommended service strategies. Map: TRPA.</span> <a class="full" href="assets/img/recommended-service-map-2026-11-13.png" target="_blank" rel="noopener">Open full size</a></figcaption>
           </figure>
         </div>
       </section>
@@ -664,6 +667,26 @@
       $("#gov-img").src = gov; $("#gov-link").href = gov; $("#gov-full").href = gov;
       $("#survey-img").src = imgUrl("involved", 1500);
       $("#survey-credit").textContent = (CFG.images?.involved?.credit) || "";
+
+      // Service map: switch between the English and Spanish versions
+      const es = CFG.images?.serviceMapEs, langBtn = $("#map-lang");
+      if (es && es.src && langBtn) {
+        const fig = $("#service-map-fig"), img = fig.querySelector("img"), links = fig.querySelectorAll("a"), cap = fig.querySelector("[data-cap]"), full = fig.querySelector(".full");
+        const en = { src: img.getAttribute("src"), alt: img.alt, cap: cap.textContent, full: full.textContent };
+        langBtn.hidden = false;
+        langBtn.addEventListener("click", () => {
+          const toEs = langBtn.dataset.es !== "true";
+          const src = toEs ? es.src : en.src;
+          img.src = src; links.forEach(a => a.href = src);
+          img.alt = toEs ? (es.alt || "") : en.alt;
+          fig.lang = toEs ? "es" : "en";
+          cap.textContent = toEs ? "Estrategias de servicio recomendadas. Mapa: TRPA." : en.cap;
+          full.textContent = toEs ? "Ver en tamaño completo" : en.full;
+          langBtn.textContent = toEs ? "View in English" : "Ver en español";
+          langBtn.lang = toEs ? "en" : "es";
+          langBtn.dataset.es = toEs ? "true" : "false";
+        });
+      }
 
       $("#report-list").innerHTML = (CFG.reports || []).map(r =>
         `<li><a href="${esc(fileUrl(r.href))}" target="_blank" rel="noopener">${esc(r.title)}</a><span class="fmt">PDF</span></li>`).join("");
