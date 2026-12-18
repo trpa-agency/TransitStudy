@@ -528,7 +528,7 @@
       <div class="cols-2">
         <div class="card">
           <h3>Cost and revenue by agency</h3>
-          <p class="note">Revenue each agency receives, by funding level, against the cost of the services it runs. Hatched federal funds are left for other eligible uses, such as capital or administration, beyond the federal share of operating cost.</p>
+          <p class="note">Revenue each agency receives, by funding level, against the cost of the services it runs.</p>
           <div id="chExAgency" class="chart" role="img" aria-label="Horizontal stacked bars of revenue by funding level for each agency, with a marker for operating cost"></div>
           <p class="source">Source: FY 26-27 cost and revenue estimates from the Tahoe Transit Study<sup class="cn"><a data-src="1" title="Transit Study Funding Memo Inputs">1</a></sup>.</p>
         </div>
@@ -609,8 +609,8 @@
               <label class="fld"><span class="checks"><label><input type="checkbox" id="assumeCarry" /> Carry each agency's surplus into the next fiscal year</label></span>
                 <span class="hint">An agency's ending surplus becomes revenue the following year. Deficits are not carried; they show as a shortfall to close in that year. Off by default: modeled costs for TART and TNT/TMA appear understated, so their surpluses may not be real.</span></label>
               <label class="fld">Federal funds for other eligible uses (capital or administration)
-                <select id="assumeFed"><option value="exclude">Leave out of the operating balance</option><option value="count">Count in the operating balance</option></select>
-                <span class="hint">Federal operating funds pay up to their share of net operating cost, generally 50 percent and 80 percent for ADA paratransit. Federal funds beyond that share are set aside for other eligible uses, such as capital or administration.</span></label>
+                <select id="assumeFed"><option value="count">Count in the operating balance</option><option value="exclude">Leave out of the operating balance</option></select>
+                <span class="hint">Federal operating funds pay up to their share of net operating cost, generally 50 percent and 80 percent for ADA paratransit. Funds beyond that share count in the balance by default, because they are applied to services. The Federal share cap check on Funding allocations by service flags them. Choose Leave out to set them aside for other eligible uses, such as capital or administration.</span></label>
             </div>
             <h3 style="margin-top:0.9rem">Opening balance carried into FY 26-27</h3>
             <p class="note">Enter each agency's FY 25-26 ending operating reserve if known. Leave at $0 to start from the FY 26-27 budget alone.</p>
@@ -1508,13 +1508,12 @@ window.TRANSIT_MODEL_DATA = {
    "plan": false,
    "jurisMiles": true,
    "juris": {
-    "CSLT": 110957,
-    "DOU": 5341,
-    "ELD": 5810
+    "CSLT": 116500,
+    "DOU": 5608
    },
    "refCost": 1076346,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean S10",
-   "note": "Jurisdiction miles split by zone area (TRPA, Dec. 1, 2026). Zone hours and miles are the funding model's example one-third split of Lake Link's 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).",
+   "note": "Jurisdiction miles split by zone area between City of South Lake Tahoe and Douglas County (TRPA, Dec. 1, 2026). The zone's El Dorado County area is left out per TRPA (Dec. 18, 2026). Zone hours and miles are the funding model's example one-third split of Lake Link's 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).",
    "cite": "Funding Model V1G.xlsx › Operating Stats row 16",
    "condCite": "Per TRPA (Nov. 20, 2026)"
   },
@@ -1542,13 +1541,12 @@ window.TRANSIT_MODEL_DATA = {
    "plan": false,
    "jurisMiles": true,
    "juris": {
-    "CSLT": 4500,
-    "DOU": 117454,
-    "ELD": 154
+    "CSLT": 4505,
+    "DOU": 117602
    },
    "refCost": 1076346,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean T10",
-   "note": "Jurisdiction miles split by zone area (TRPA, Dec. 1, 2026). Zone hours and miles are the funding model's example one-third split of Lake Link's 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).",
+   "note": "Jurisdiction miles split by zone area between City of South Lake Tahoe and Douglas County (TRPA, Dec. 1, 2026). The zone's small El Dorado County area is left out per TRPA (Dec. 18, 2026). Zone hours and miles are the funding model's example one-third split of Lake Link's 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).",
    "cite": "Funding Model V1G.xlsx › Operating Stats row 17",
    "condCite": "Per TRPA (Nov. 20, 2026)"
   },
@@ -1576,12 +1574,11 @@ window.TRANSIT_MODEL_DATA = {
    "plan": false,
    "jurisMiles": true,
    "juris": {
-    "CSLT": 99460,
-    "ELD": 22647
+    "CSLT": 122107
    },
    "refCost": 1076346,
    "refCite": "Funding Model V1G.xlsx › Per Route Model Clean U10",
-   "note": "Jurisdiction miles split by zone area (TRPA, Dec. 1, 2026). Zone hours and miles are the funding model's example one-third split of Lake Link's 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).",
+   "note": "All City of South Lake Tahoe: the zone's El Dorado County area is left out per TRPA (Dec. 18, 2026). Zone hours and miles are the funding model's example one-third split of Lake Link's 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).",
    "cite": "Funding Model V1G.xlsx › Operating Stats row 18",
    "condCite": "Per TRPA (Nov. 20, 2026)"
   },
@@ -6062,8 +6059,8 @@ window.TRANSIT_MODEL_DATA = {
   }
  ],
  "build": {
-  "id": "20261215a",
-  "builtAt": "2026-12-15T21:10:28",
+  "id": "20261218a",
+  "builtAt": "2026-12-18T22:48:02",
   "workbooks": {
    "v1g": {
     "file": "Funding Model V1G.xlsx",
@@ -6172,7 +6169,8 @@ function ln(o) {
     restrictionText: '', purpose: '', grantor: '', program: '', notes: '', cites: {}, user: false }, o);
 }
 function buildDate() { if (!BUILD.builtAt) return ''; const d = new Date(BUILD.builtAt); return isNaN(d) ? BUILD.builtAt : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
-const ASSUME_DEFAULTS = () => ({ carry: false, fedExcess: 'exclude', opening: Object.fromEntries((DATA ? DATA.agencies : []).map(a => [a.id, 0])),
+const ASSUME_DEFAULTS = () => ({ carry: false, fedExcess: 'count',   // federal funds above the share cap count in the balance by default (TRPA, Dec. 18, 2026)
+  opening: Object.fromEntries((DATA ? DATA.agencies : []).map(a => [a.id, 0])),
   merge: { adminSavings: 0, partnerKept: 1, compliance: 0 },   // used only by the TTD absorbs Lake Link preset
   peak30Start: 1, peak30Cost: null });   // peak30Cost: annual cost in FY 26-27 dollars when edited; null uses the plan total   // first fiscal year of 30-minute peak service (index into YEARS); not the current year by default, per TRPA (Nov. 13, 2026)
 function makeDefaults() {
@@ -6184,6 +6182,7 @@ function patchState(p) {
   const d = ASSUME_DEFAULTS();
   p.assume = Object.assign(d, p.assume || {}); p.assume.opening = Object.assign(d.opening, (p.assume || {}).opening || {}); p.assume.merge = Object.assign(ASSUME_DEFAULTS().merge, (p.assume || {}).merge || {});
   p.presets = p.presets || {};
+  if (!(p.edited && 'assume:assume:assume.fedExcess' in p.edited)) p.assume.fedExcess = d.fedExcess;   // scenarios that never chose follow the current default
   if (DATA && DATA.tda && (!p.tda || !p.tda.ltf || p.tda.ltf.region == null)) p.tda = dcopy(DATA.tda);   // fill or replace the Nov. 24 draft layout
   if (p.nameAuto == null) p.nameAuto = !p.name || /^Source data \(build/.test(p.name);
   return p;
@@ -6615,12 +6614,12 @@ function compute(st, y) {
   }
   for (const it of R.issues) { if (it.svc && R.svc[it.svc]) { if (it.sev === 'error') R.svc[it.svc].nErr++; else if (it.sev === 'warning') R.svc[it.svc].nWarn++; } }
   // agencies
-  for (const a of AGENCIES) R.agency[a.id] = { cost: 0, rev: zeroLevels(), revTotal: 0, credits: 0, applied: 0, unallocated: 0, routeGap: 0, nSvc: 0, risk: 0, commit: {} };
+  for (const a of AGENCIES) R.agency[a.id] = { cost: 0, rev: zeroLevels(), revTotal: 0, credits: 0, applied: 0, unallocated: 0, unallocBy: zeroLevels(), routeGap: 0, nSvc: 0, risk: 0, commit: {} };
   for (const sv of Object.values(R.svc)) { const A = R.agency[sv.s.agency]; if (!A) continue; A.cost += sv.cost; A.nSvc++; A.routeGap += Math.min(0, sv.gap); }
   for (const L of Object.values(R.line)) {
     const l = L.l; const A = R.agency[l.recipient] || R.agency.REGION; if (!l.enabled || !L.amount || !A) continue;
     if (l.matchOnly) { A.credits += L.amount; continue; }
-    A.rev[l.level] += L.amount; A.revTotal += L.amount; A.applied += L.allocated; A.unallocated += Math.max(0, L.unallocated);
+    A.rev[l.level] += L.amount; A.revTotal += L.amount; A.applied += L.allocated; A.unallocated += Math.max(0, L.unallocated); A.unallocBy[l.level] += Math.max(0, L.unallocated);
     A.commit[l.commitment] = (A.commit[l.commitment] || 0) + L.amount;
     if (COMMIT[l.commitment] && COMMIT[l.commitment].risk) A.risk += L.amount;
   }
@@ -6646,7 +6645,11 @@ function compute(st, y) {
   const countFed = st.assume && st.assume.fedExcess === 'count';
   for (const A of Object.values(R.agency)) {
     A.fedExcess = countFed ? 0 : Math.max(0, A.fedRev - A.fedUsable);
-    A.usable = A.revTotal - A.fedExcess;
+    // Funding not applied to any service (the Not applied column on Funding allocations by service) is left out of the
+    // operating balance (TRPA, Dec. 18, 2026). Federal money already set aside for other eligible uses is not taken twice.
+    A.naBy = Object.assign(zeroLevels(), A.unallocBy); A.naBy.federal = Math.max(0, A.unallocBy.federal - A.fedExcess);
+    A.notApplied = sum(Object.values(A.naBy));
+    A.usable = A.revTotal - A.fedExcess - A.notApplied;
     A.yearBalance = A.usable - A.cost;
     A.carryIn = 0; A.balance = A.yearBalance;   // carryover is applied across years in computeSeries
   }
@@ -6666,7 +6669,8 @@ function compute(st, y) {
   const T = R.tot; T.cost = sum(Object.values(R.svc).map(s => s.cost)); T.rev = zeroLevels();
   for (const A of Object.values(R.agency)) for (const k of LEVEL_ORDER) T.rev[k] += A.rev[k];
   T.revTotal = sum(Object.values(T.rev)); T.applied = sum(Object.values(R.agency).map(a => a.applied)); T.unallocated = sum(Object.values(R.agency).map(a => a.unallocated));
-  T.fedExcess = sum(Object.values(R.agency).map(a => a.fedExcess)); T.usable = T.revTotal - T.fedExcess; T.carryIn = 0;
+  T.fedExcess = sum(Object.values(R.agency).map(a => a.fedExcess)); T.naBy = zeroLevels(); for (const A of Object.values(R.agency)) for (const k of LEVEL_ORDER) T.naBy[k] += A.naBy[k];
+  T.notApplied = sum(Object.values(T.naBy)); T.usable = T.revTotal - T.fedExcess - T.notApplied; T.carryIn = 0;
   T.balance = T.usable - T.cost; T.risk = sum(Object.values(R.agency).map(a => a.risk));
   T.nErr = R.issues.filter(i => i.sev === 'error').length; T.nWarn = R.issues.filter(i => i.sev === 'warning').length;
   T.nSvc = Object.values(R.svc).filter(s => s.cost !== 0).length; T.nLines = st.lines.filter(l => l.enabled && lineAmount(st, l, y) > 0).length;
@@ -7015,7 +7019,7 @@ function renderExisting() {
   const R0 = RB_SERIES[0], T = R0.tot;
   $('exAsOf').innerHTML = `FY 26-27 budgets and costs from the funding model${supHtml([SRC_NUM.v1g])}. This page always shows the source data. User edits change the One-year outlook and Five-year outlook tabs. ` +
     `Region: ${moneyShort(T.cost)} operating cost across ${T.nSvc} services, and ${moneyShort(T.revTotal)} in operating revenue from ${T.nLines} sources. ` +
-    (T.fedExcess > 1 ? `Of that revenue, ${moneyShort(T.fedExcess)} is federal money set aside for other eligible uses, such as capital or administration.` : '');
+    '';
   chartAgencyInto('chExAgency', R0, false);
   chartExLevels(R0);
   chartSankey('chSankey', R0);
@@ -7079,20 +7083,23 @@ function revTraces(cats, getA, horiz) {
   if (carry.some(v => v > 1)) tr.push(Object.assign({ type: 'bar', name: 'Carried from prior year', marker: { color: CARRY_COLOR, line: { color: '#fff', width: 1.5 } }, hovertemplate: hov }, xy(carry)));
   for (const lv of LEVEL_ORDER) {
     if (lv === 'federal') {
-      const use = cats.map((_, i) => getA(i).rev.federal - (getA(i).fedExcess || 0)), ex = cats.map((_, i) => getA(i).fedExcess || 0);
+      const use = cats.map((_, i) => getA(i).rev.federal - (getA(i).fedExcess || 0) - ((getA(i).naBy || {}).federal || 0)), ex = cats.map((_, i) => getA(i).fedExcess || 0);
       if (use.some(v => v)) tr.push(Object.assign({ type: 'bar', name: 'Federal', marker: { color: LEVELS.federal.color, line: { color: '#fff', width: 1.5 } }, hovertemplate: hov }, xy(use)));
       if (ex.some(v => v > 1)) tr.push(Object.assign({ type: 'bar', name: 'Federal, other eligible uses', marker: { color: '#fff', pattern: HATCH, line: { color: LEVELS.federal.color, width: 1 } }, hovertemplate: hov }, xy(ex)));
       continue;
     }
-    const v = cats.map((_, i) => getA(i).rev[lv]);
+    const v = cats.map((_, i) => getA(i).rev[lv] - ((getA(i).naBy || {})[lv] || 0));
     if (v.some(x => x)) tr.push(Object.assign({ type: 'bar', name: LEVELS[lv].label, marker: { color: LEVELS[lv].color, line: { color: '#fff', width: 1.5 } }, hovertemplate: hov }, xy(v)));
   }
+  const na = cats.map((_, i) => getA(i).notApplied || 0);
+  if (na.some(v => v > 1)) tr.push(Object.assign({ type: 'bar', name: 'Not applied to a service', marker: { color: '#fff', pattern: { shape: 'x', fgcolor: UNALLOC_COLOR, bgcolor: '#fff', size: 7, solidity: 0.3 }, line: { color: UNALLOC_COLOR, width: 1 } }, hovertemplate: hov }, xy(na)));
   return tr;
 }
 function chartAgencyInto(el, RR, withCarry) {
   RR = RR || R;
   const ags = AGENCIES.filter(a => RR.agency[a.id].cost || RR.agency[a.id].revTotal);
-  const get = i => Object.assign({}, RR.agency[ags[i].id], withCarry === false ? { carryIn: 0 } : {});
+  // Existing funding snapshot (withCarry false): no carryover, and all federal revenue shown as one Federal bar (TRPA, Dec. 18, 2026)
+  const get = i => Object.assign({}, RR.agency[ags[i].id], withCarry === false ? { carryIn: 0, fedExcess: 0, notApplied: 0, naBy: null } : {});
   const traces = revTraces(ags.map(a => a.short), get, true);
   traces.push({ type: 'scatter', mode: 'markers', name: 'Operating cost', y: ags.map(a => a.short), x: ags.map(a => RR.agency[a.id].cost), marker: { symbol: 'line-ns-open', size: 30, color: COST_COLOR, line: { width: 3, color: COST_COLOR } }, hovertemplate: '%{x:$,.0f}' });
   Plotly.react(el, traces, layout({ barmode: 'stack', height: 150 + ags.length * 60, hovermode: 'y unified', margin: { t: 80, r: 16, b: 40, l: 90 }, legend: { orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom', traceorder: 'normal', font: { size: 13 } }, xaxis: { tickprefix: '$', tickformat: '~s' }, yaxis: { type: 'category', autorange: 'reversed' } }), PCFG);
@@ -7610,10 +7617,10 @@ function resultsRoute() {
 function resultsAgency() {
   $('gridResults').hidden = false; $('resCards').hidden = true;
   $('resTitle').textContent = `Results by agency, ${YEARS[YEAR]}`;
-  $('resNote').textContent = 'Revenue each agency receives, the cost of the services it operates, and its ending balance. Hatched federal funds exceed the federal share cap.';
-  $('resSource').textContent = 'Ending balance is revenue, plus any surplus carried from the prior year when carryover is on, minus federal funds set aside for other eligible uses, minus the cost of services operated. Match-only credits are excluded from revenue.';
+  $('resNote').textContent = 'Revenue each agency receives, the cost of the services it operates, and its ending balance. Hatched federal funds are set aside for other eligible uses. Gray hatched funds are not applied to any service.';
+  $('resSource').textContent = 'Ending balance is revenue, plus any surplus carried from the prior year when carryover is on, minus federal funds set aside for other eligible uses, minus funding not applied to any service, minus the cost of services operated. Match-only credits are excluded from revenue.';
   chartAgencyInto('chResults', R, true);
-  const rows = AGENCIES.filter(a => R.agency[a.id].cost || R.agency[a.id].revTotal).map(a => { const A = R.agency[a.id]; return Object.assign({ id: a.id, name: a.name, cost: A.cost, revTotal: A.revTotal, applied: A.applied, unallocated: A.unallocated, balance: A.balance, fedExcess: A.fedExcess, carryIn: A.carryIn, routeGap: A.routeGap, risk: A.risk, nSvc: A.nSvc }, A.rev); });
+  const rows = AGENCIES.filter(a => R.agency[a.id].cost || R.agency[a.id].revTotal).map(a => { const A = R.agency[a.id]; return Object.assign({ id: a.id, name: a.name, cost: A.cost, revTotal: A.revTotal, applied: A.applied, unallocated: A.unallocated, notApplied: A.notApplied, balance: A.balance, fedExcess: A.fedExcess, carryIn: A.carryIn, routeGap: A.routeGap, risk: A.risk, nSvc: A.nSvc }, A.rev); });
   const cols = [
     { field: 'name', headerName: 'Agency', minWidth: 220, flex: 1.3, pinned: 'left' },
     numCol({ field: 'nSvc', headerName: 'Services', width: 92, valueFormatter: p => p.value ?? '' }),
@@ -7622,12 +7629,12 @@ function resultsAgency() {
     numCol({ field: 'revTotal', headerName: 'Revenue', width: 122 }),
     numCol({ field: 'fedExcess', headerName: 'Federal, other eligible uses', width: 190, valueFormatter: p => p.value > 0.5 ? money(-p.value) : '' }),
     numCol({ field: 'carryIn', headerName: 'Carried from prior year', width: 150, valueFormatter: p => p.value > 0.5 ? money(p.value) : '' }),
+    numCol({ field: 'notApplied', headerName: 'Not applied to a service', width: 170, valueFormatter: p => p.value > 0.5 ? money(-p.value) : '', headerTooltip: 'Funding not applied to any service on Funding allocations by service. Left out of the ending balance.' }),
     numCol({ field: 'balance', headerName: 'Ending balance', width: 130, cellClass: p => 'num ' + (p.value < -1 ? 'c-error' : '') }),
-    numCol({ field: 'unallocated', headerName: 'Not applied', width: 118 }),
     numCol({ field: 'routeGap', headerName: 'Route-level gaps', width: 126 }),
     numCol({ field: 'risk', headerName: 'Time-limited or uncommitted', width: 150 })
   ];
-  const tot = { id: '_t', name: 'Region', cost: R.tot.cost, revTotal: R.tot.revTotal, balance: R.tot.balance, fedExcess: R.tot.fedExcess, carryIn: R.tot.carryIn, unallocated: R.tot.unallocated, routeGap: sum(rows.map(r => r.routeGap)), risk: R.tot.risk, nSvc: R.tot.nSvc };
+  const tot = { id: '_t', name: 'Region', cost: R.tot.cost, revTotal: R.tot.revTotal, balance: R.tot.balance, fedExcess: R.tot.fedExcess, notApplied: R.tot.notApplied, carryIn: R.tot.carryIn, unallocated: R.tot.unallocated, routeGap: sum(rows.map(r => r.routeGap)), risk: R.tot.risk, nSvc: R.tot.nSvc };
   LEVEL_ORDER.forEach(k => tot[k] = R.tot.rev[k]);
   makeGrid('results', $('gridResults'), { columnDefs: cols, rowData: rows, getRowId: p => p.data.id, pinnedBottomRowData: [tot], singleClickEdit: false, getRowStyle: p => p.node.rowPinned ? { fontWeight: 700, background: TOK('--row-total') } : null });
 }
@@ -7737,9 +7744,9 @@ function renderOutlook() {
   const cm = v => { const a = Math.abs(v), sg = v < 0 ? MINUS : ''; return sg + '$' + (a >= 1e6 ? (a / 1e6).toFixed(2) + 'M' : a >= 1e3 ? Math.round(a / 1e3) + 'K' : Math.round(a)); };
   const tbl = (title, get, cls) => {
     const has = k => SERIES.some(r => (get(r)[k] || 0) > 0.5);
-    const cols = [['Cost', 'cost'], ['Revenue', 'revTotal']].concat(has('fedExcess') ? [['Other uses', 'fedExcess']] : []).concat(has('carryIn') ? [['Carried in', 'carryIn']] : []).concat([['Balance', 'balance']]);
+    const cols = [['Cost', 'cost'], ['Revenue', 'revTotal']].concat(has('fedExcess') ? [['Other uses', 'fedExcess']] : []).concat(has('notApplied') ? [['Not applied', 'notApplied']] : []).concat(has('carryIn') ? [['Carried in', 'carryIn']] : []).concat([['Balance', 'balance']]);
     return `<div class="${cls || ''}"><h4>${esc(title)}</h4><table><thead><tr><th></th>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>`
-      + YEARS.map((yl, y) => { const A = get(SERIES[y]); return `<tr><td>${yl.replace('FY ', '')}</td>${cols.map(([, k]) => { const v = (A[k] || 0) * (k === 'fedExcess' ? -1 : 1);
+      + YEARS.map((yl, y) => { const A = get(SERIES[y]); return `<tr><td>${yl.replace('FY ', '')}</td>${cols.map(([, k]) => { const v = (A[k] || 0) * (k === 'fedExcess' || k === 'notApplied' ? -1 : 1);
           return `<td class="${k === 'balance' ? (v < -0.5 ? 'neg bal' : 'bal') : ''}">${Math.abs(v) < 0.5 && k !== 'balance' ? '' : cm(v)}</td>`; }).join('')}</tr>`; }).join('')
       + '</tbody></table></div>';
   };
@@ -8260,7 +8267,7 @@ async function buildWorkbook() {
   meta.forEach((m, i) => { const r = ws.getRow(3 + i); r.getCell(1).value = m[0]; r.getCell(1).font = { bold: true }; r.getCell(2).value = m[1]; if (/^Opening/.test(m[0])) r.getCell(2).numFmt = XF.usd; });
   let r = 4 + meta.length;
   ws.getCell(`A${r}`).value = 'Region summary'; ws.getCell(`A${r}`).font = { bold: true, size: 13, color: { argb: hexARGB(INK) } };
-  const sm = [['Operating cost', 'cost'], ['Operating revenue', 'revTotal'], ['Less federal funds for other eligible uses', 'fedExcess', -1], ['Carried from prior year', 'carryIn'], ['Ending balance', 'balance'], ['Service plan elements not included', 'planAll'], ['Flags', 'nErr', 1, 'int'], ['Notes', 'nWarn', 1, 'int']];
+  const sm = [['Operating cost', 'cost'], ['Operating revenue', 'revTotal'], ['Less federal funds for other eligible uses', 'fedExcess', -1], ['Less funding not applied to a service', 'notApplied', -1], ['Carried from prior year', 'carryIn'], ['Ending balance', 'balance'], ['Service plan elements not included', 'planAll'], ['Flags', 'nErr', 1, 'int'], ['Notes', 'nWarn', 1, 'int']];
   xTable(ws, [{ h: 'Measure', k: 'm', w: 44 }].concat(YEARS.map((yl, y) => ({ h: yl, k: o => o.v[y], f: null, w: 16 }))), sm.map(([m, k, sg]) => ({ m, v: SERIES.map(R => Math.round((R.tot[k] || 0) * (sg || 1))), _bold: k === 'balance' })), r + 1);
   for (let j = 0; j < sm.length; j++) for (let y = 0; y < 5; y++) ws.getRow(r + 2 + j).getCell(2 + y).numFmt = sm[j][3] === 'int' ? XF.int : XF.usd;
   r += sm.length + 3;
@@ -8268,7 +8275,7 @@ async function buildWorkbook() {
    'This workbook is a snapshot. Edits typed into it do not change the model.',
    'Federal operating funds can pay only their share of net cost, generally 50 percent and 80 percent for ADA paratransit.'].forEach((t, i) => { ws.getCell(`A${r + i}`).value = t; ws.getCell(`A${r + i}`).font = { italic: true, color: { argb: hexARGB(MUTED) } }; });
   // 2. Outlook by agency
-  const M = [['Cost', 'cost', 1], ['Revenue', 'revTotal', 1], ['Less federal, other eligible uses', 'fedExcess', -1], ['Carried from prior year', 'carryIn', 1], ['Ending balance', 'balance', 1]];
+  const M = [['Cost', 'cost', 1], ['Revenue', 'revTotal', 1], ['Less federal, other eligible uses', 'fedExcess', -1], ['Less not applied to a service', 'notApplied', -1], ['Carried from prior year', 'carryIn', 1], ['Ending balance', 'balance', 1]];
   const orows = [];
   for (const a of AGENCIES) { if (!SERIES.some(R => R.agency[a.id].cost || R.agency[a.id].revTotal)) continue; for (const [m, k, sg] of M) orows.push({ a: a.short, m, v: SERIES.map(R => R.agency[a.id][k] * sg), _bold: k === 'balance' }); }
   for (const [m, k, sg] of M) orows.push({ a: 'Region', m, v: SERIES.map(R => R.tot[k] * sg), _bold: true });

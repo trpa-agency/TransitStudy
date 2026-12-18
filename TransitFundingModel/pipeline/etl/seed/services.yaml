@@ -321,12 +321,11 @@ services:
   # Miles = service miles x share of zone area by jurisdiction (TRPA GIS, Dec. 2026)
   jurisMiles: true
   juris:
-    CSLT: 110957
-    DOU: 5341
-    ELD: 5810
+    CSLT: 116500
+    DOU: 5608
   refCost: 1076346
   refCite: Funding Model V1G.xlsx › Per Route Model Clean S10
-  note: 'Jurisdiction miles split by zone area (TRPA, Dec. 1, 2026). Zone hours and miles are the funding model''s example one-third split of Lake Link''s 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).'
+  note: 'Jurisdiction miles split by zone area between City of South Lake Tahoe and Douglas County (TRPA, Dec. 1, 2026). The zone''s El Dorado County area is left out per TRPA (Dec. 18, 2026). Zone hours and miles are the funding model''s example one-third split of Lake Link''s 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).'
   cite: Funding Model V1G.xlsx › Operating Stats row 16
   from:
     costs:
@@ -359,12 +358,11 @@ services:
   # Miles = service miles x share of zone area by jurisdiction (TRPA GIS, Dec. 2026)
   jurisMiles: true
   juris:
-    CSLT: 4500
-    DOU: 117454
-    ELD: 154
+    CSLT: 4505
+    DOU: 117602
   refCost: 1076346
   refCite: Funding Model V1G.xlsx › Per Route Model Clean T10
-  note: 'Jurisdiction miles split by zone area (TRPA, Dec. 1, 2026). Zone hours and miles are the funding model''s example one-third split of Lake Link''s 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).'
+  note: 'Jurisdiction miles split by zone area between City of South Lake Tahoe and Douglas County (TRPA, Dec. 1, 2026). The zone''s small El Dorado County area is left out per TRPA (Dec. 18, 2026). Zone hours and miles are the funding model''s example one-third split of Lake Link''s 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).'
   cite: Funding Model V1G.xlsx › Operating Stats row 17
   from:
     costs:
@@ -397,11 +395,10 @@ services:
   # Miles = service miles x share of zone area by jurisdiction (TRPA GIS, Dec. 2026)
   jurisMiles: true
   juris:
-    CSLT: 99460
-    ELD: 22647
+    CSLT: 122107
   refCost: 1076346
   refCite: Funding Model V1G.xlsx › Per Route Model Clean U10
-  note: 'Jurisdiction miles split by zone area (TRPA, Dec. 1, 2026). Zone hours and miles are the funding model''s example one-third split of Lake Link''s 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).'
+  note: 'All City of South Lake Tahoe: the zone''s El Dorado County area is left out per TRPA (Dec. 18, 2026). Zone hours and miles are the funding model''s example one-third split of Lake Link''s 47,002 contract hours. Trips by zone are not available; Lake Link carried 223,047 trips in FY 25-26. Non-federalized per TRPA (Oct. 23, 2026).'
   cite: Funding Model V1G.xlsx › Operating Stats row 18
   from:
     costs:
