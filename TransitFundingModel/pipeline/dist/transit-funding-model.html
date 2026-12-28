@@ -772,7 +772,7 @@
           <li><strong>By route:</strong> Each service's operating cost and the funding applied to it. A gap means its funding does not cover its cost.</li>
           <li><strong>By agency:</strong> Each agency's revenue, the cost of the services it runs, and its ending balance.</li>
           <li><strong>By jurisdiction:</strong> The cost each jurisdiction's share of service leaves unfunded, compared with the local funding it contributes.</li>
-          <li><strong>Flags and notes:</strong> The count at the top of the page. Select it to see each rule the funding breaks.</li>
+          <li><strong>Flags and notes:</strong> The Checks column shows each service's flags and notes. Select one to read them. The count at the top of the page opens the full list on Funding allocations by service.</li>
           <li><strong>Change the results:</strong> Edit funding amounts, services, and costs on <a href="#" data-goin="in-howto">Service and funding inputs</a>, or route shares on <a href="#" data-go="alloc">Funding allocations by service</a>. Your changes are listed below.</li>
         </ul>
       </details>
@@ -6059,8 +6059,8 @@ window.TRANSIT_MODEL_DATA = {
   }
  ],
  "build": {
-  "id": "20261218a",
-  "builtAt": "2026-12-18T23:54:44",
+  "id": "20261228a",
+  "builtAt": "2026-12-28T19:40:01",
   "workbooks": {
    "v1g": {
     "file": "Funding Model V1G.xlsx",
@@ -6899,10 +6899,18 @@ function layout(extra) {
 const GRID_THEME = (typeof agGrid !== 'undefined') ? agGrid.themeQuartz.withParams({ accentColor: TOK('--ct-blue'), fontFamily: FONT, fontSize: 14, headerFontSize: 13, headerTextColor: MUTED,
   headerBackgroundColor: TOK('--row-total'), rowHeight: 36, headerHeight: 42, spacing: 6, borderColor: TOK('--gray-border'), foregroundColor: INK }) : null;
 const GRID_EL = {};
+/* Every column header shows its full title on hover, unless it already has its own tooltip (TRPA, Dec. 28, 2026). */
+function withHeaderTips(defs) {
+  for (const d of defs || []) {
+    if (d.children) withHeaderTips(d.children);
+    if (d.headerName && d.headerTooltip == null) d.headerTooltip = d.headerName;
+  }
+  return defs;
+}
 function makeGrid(key, el, opts) {
   const g = GRIDS[key];
   if (g && GRID_EL[key] === el && !(g.isDestroyed && g.isDestroyed())) {
-    g.setGridOption('columnDefs', opts.columnDefs);
+    g.setGridOption('columnDefs', withHeaderTips(opts.columnDefs));
     g.setGridOption('pinnedBottomRowData', opts.pinnedBottomRowData || []);
     g.setGridOption('pinnedTopRowData', opts.pinnedTopRowData || []);
     g.setGridOption('rowData', opts.rowData);
@@ -6912,6 +6920,7 @@ function makeGrid(key, el, opts) {
   }
   if (g) { try { g.destroy(); } catch (e) {} }
   GRID_EL[key] = el;
+  if (opts.columnDefs) withHeaderTips(opts.columnDefs);
   GRIDS[key] = agGrid.createGrid(el, Object.assign({ theme: GRID_THEME, defaultColDef: { sortable: true, resizable: true, filter: true, minWidth: 70 },
     tooltipShowDelay: 300, stopEditingWhenCellsLoseFocus: true, singleClickEdit: true, suppressMovableColumns: false, animateRows: false }, opts));
   return GRIDS[key];
@@ -7607,11 +7616,12 @@ function resultsRoute() {
     numCol({ field: 'req', headerName: 'Match required', width: 118, valueFormatter: p => p.value ? money(p.value) : '' }),
     numCol({ field: 'avail', headerName: 'Match applied', width: 118, valueFormatter: p => p.data.req ? money(p.value) : '', cellClass: p => 'num ' + (p.data.req > p.value + 1 ? 'c-error' : '') }),
     numCol({ field: 'riskShare', headerName: 'Time-limited share', width: 118, valueFormatter: p => p.value ? pct(p.value, 0) : '' }),
-    { colId: 'chk', headerName: 'Checks', width: 110, valueGetter: p => p.data.err * 100 + p.data.warn, cellRenderer: p => (p.data.err ? `<span class="badge danger">${p.data.err} flag${p.data.err === 1 ? '' : 's'}</span> ` : '') + (p.data.warn ? `<span class="badge warning">${p.data.warn}</span>` : '') || '<span class="badge success">OK</span>' }
+    { colId: 'chk', headerName: 'Checks', width: 110, tooltipValueGetter: p => !p.node.rowPinned && (p.data.err || p.data.warn) ? 'Select to read the flags and notes' : null, cellStyle: p => !p.node.rowPinned && (p.data.err || p.data.warn) ? { cursor: 'pointer' } : null, valueGetter: p => p.data.err * 100 + p.data.warn, cellRenderer: p => (p.data.err ? `<span class="badge danger">${p.data.err} flag${p.data.err === 1 ? '' : 's'}</span> ` : '') + (p.data.warn ? `<span class="badge warning">${p.data.warn}</span>` : '') || '<span class="badge success">OK</span>' }
   ];
   const tot = { id: '_t', name: 'Total', agency: '', cost: sum(rows.map(r => r.cost)), total: sum(rows.map(r => r.total)), gap: sum(rows.map(r => r.gap)), req: sum(rows.map(r => r.req)), avail: sum(rows.map(r => r.avail)), err: 0, warn: 0 };
   LEVEL_ORDER.forEach(k => tot[k] = sum(rows.map(r => r[k])));
   makeGrid('results', $('gridResults'), { columnDefs: cols, rowData: rows, getRowId: p => p.data.id, pinnedBottomRowData: [tot], singleClickEdit: false, getRowStyle: p => p.node.rowPinned ? { fontWeight: 700, background: TOK('--row-total') } : null,
+    onCellClicked: p => { if (!p.node.rowPinned && p.colDef.colId === 'chk' && (p.data.err || p.data.warn)) openFlags(null, p.data.id); },
     onRowClicked: e => { if (!e.node.rowPinned) openSvcDetail(e.data.id); } });
 }
 function resultsAgency() {
@@ -7901,14 +7911,16 @@ const RULE_HELP = {
   'Jurisdiction preference': 'The source is ideally used in another jurisdiction. This use is allowed.'
 };
 function openFlags(lineId, svcId) {
-  const l = lineById(lineId); if (!l) return;
-  const list = R.issues.filter(i => i.line === lineId && (!svcId || i.svc === svcId) && i.sev !== 'info').sort((a, b) => (a.sev === 'error' ? 0 : 1) - (b.sev === 'error' ? 0 : 1));
+  const l = lineId ? lineById(lineId) : null; if (lineId && !l) return;
+  if (!l && !svcId) return;
+  const list = R.issues.filter(i => (!lineId || i.line === lineId) && (!svcId || i.svc === svcId) && i.sev !== 'info').sort((a, b) => (a.sev === 'error' ? 0 : 1) - (b.sev === 'error' ? 0 : 1));
   if (!list.length) return;
   const sv = svcId ? (R.svc[svcId] || {}).s : null;
-  $('dlgFlags').heading = sv ? `${l.name} on ${sv.name}` : `${l.name}: flags and notes`;
+  $('dlgFlags').heading = !l ? `${sv ? sv.name : ''}: flags and notes` : sv ? `${l.name} on ${sv.name}` : `${l.name}: flags and notes`;
   $('dlgFlagsBody').innerHTML = `<p class="note">${YEARS[YEAR]}. Flags mark a use that breaks a rule. Notes mark a use that is allowed but outside the source's intent.</p>`
-    + list.map(i => `<div class="callout" style="margin:0.45rem 0">${sevBadge(i.sev)} <strong>${esc(i.rule)}</strong>${!svcId && i.svcName ? ' · ' + esc(i.svcName) : ''}${i.amt ? ' · ' + money(i.amt) : ''}<br>${esc(i.msg)}${RULE_HELP[i.rule] ? `<br><span class="note">${esc(RULE_HELP[i.rule])}</span>` : ''}</div>`).join('')
-    + `<p class="note" style="margin-top:0.6rem">To fix a flag, change this source's shares in the grid, or select <em>Suggest allocation</em>. To change the source's rules, double-click its name to open Details.</p>`;
+    + list.map(i => `<div class="callout" style="margin:0.45rem 0">${sevBadge(i.sev)} <strong>${esc(i.rule)}</strong>${!l && i.lineName ? ' · ' + esc(i.lineName) : ''}${!svcId && i.svcName ? ' · ' + esc(i.svcName) : ''}${i.amt ? ' · ' + money(i.amt) : ''}<br>${esc(i.msg)}${RULE_HELP[i.rule] ? `<br><span class="note">${esc(RULE_HELP[i.rule])}</span>` : ''}</div>`).join('')
+    + (l ? `<p class="note" style="margin-top:0.6rem">To fix a flag, change this source's shares in the grid, or select <em>Suggest allocation</em>. To change the source's rules, double-click its name to open Details.</p>`
+         : `<p class="note" style="margin-top:0.6rem">To fix a flag, change the source's shares on Funding allocations by service, or select <em>Suggest allocation</em> there.</p>`);
   $('dlgFlags').open = true;
 }
 /* Changing a service's agency moves its cost. Offer to move the funding sources that pay only for that service.

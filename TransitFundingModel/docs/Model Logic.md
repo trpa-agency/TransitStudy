@@ -54,6 +54,10 @@ How the model page calculates, as of November 13, 2026. The code is the JavaScri
 
 **Federal funds above the share cap count by default (Dec. 18, 2026).** "Federal funds for other eligible uses" now defaults to "Count in the operating balance," because the funds are applied to services. The Federal share cap check on Funding allocations by service still flags them. Users can choose "Leave out of the operating balance" to set them aside again, which brings back the hatched segment on the outlooks. Scenarios saved in a browser that never changed this setting follow the new default. FY 26-27 TTD balance: −$701,568 before, $307,360 now.
 
+**Flags by service on the One-year outlook (Dec. 28, 2026).** In Results by route, selecting a service's flags or notes in the Checks column opens a popup that lists each check, its funding source, and the amount. The How to read this page text explains this and the count at the top of the page. Requested by City of South Lake Tahoe through Survey123 (Dec. 17, 2026). The four data changes in that submission (TTD LTF and STA limited to California) were not adopted, per TRPA (Dec. 28, 2026).
+
+**Full column titles on hover (Dec. 28, 2026).** Every table column header shows its full title on hover. Columns that already had their own hover text keep it. Requested by City of South Lake Tahoe through Survey123 (Dec. 17, 2026).
+
 **Lake Link El Dorado County miles (Dec. 18, 2026).** El Dorado County's GIS area share of each Lake Link zone is assigned to the City of South Lake Tahoe, per TRPA. Zone 1: City 116,767 and Douglas 5,341 miles. Zone 2: City 4,654 and Douglas 117,454. Zone 3: City 122,107. FY 26-27 City cost $6,923,391 and Douglas $3,184,679. Agency balances and the 16 flags do not change.
 
 **Existing funding snapshot (Dec. 18, 2026):** the Cost and revenue by agency chart shows all federal revenue as one Federal bar, with no hatched part, and the page note no longer mentions it. The Federal share cap rule on Funding allocations by service still flags it, and the One-year and Five-year outlooks still show it hatched.
