@@ -407,6 +407,34 @@ services:
     conditions: false
     routeCost: {}
   condCite: Per TRPA (Nov. 20, 2026)
+- id: VAN-SSTMA
+  name: Vanpools (SSTMA)
+  short: SSTMA vanpools
+  agency: SSTMA
+  operator: BUDGET
+  group: Lake Link
+  stateCond: CA/NV
+  localCond: City of South Lake Tahoe, Douglas County
+  area: mixed
+  type: vanpool
+  federalized: false
+  trips: null
+  vsh: null
+  vsm: null
+  dataYear: 26-27
+  rateOverride: null
+  costOverride: 13200
+  costSchedule: null
+  activeYears: null
+  include: true
+  plan: false
+  juris:
+    CSLT: 0.5
+    DOU: 0.5
+  refCost: null
+  refCite: null
+  note: 'Placeholder FY 26-27 cost until SSTMA provides updated numbers, per TRPA (Dec. 29, 2026). Jurisdiction split is 50 percent City of South Lake Tahoe and 50 percent Douglas County for now, per TRPA (Dec. 29, 2026). Non-federalized. Requested by City of South Lake Tahoe through Survey123 (Dec. 17, 2026).'
+  cite: null
 - id: TART-WS
   name: Main Line – West Shore
   short: West Shore
